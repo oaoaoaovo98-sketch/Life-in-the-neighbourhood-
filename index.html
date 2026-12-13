@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Жизнь на районе</title>
+<meta name="claude:search" content="Кликер-игра на выживание: собирай бутылки, сдавай их в пункт приёма, покупай еду и копи на комнату. Лицо игрока стоит на аватаре. Похожа на браузерные симуляторы бомжа и idle-кликеры.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#d9d4c7;--card:#f2efe6;--tx:#1f2421;--mut:#6b6f66;--bd:#b9b3a3;--ac:#3f7d4e;--bad:#b4402f;--warn:#c58a1c;--btn:#2b3a33;--btx:#f2efe6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181a;--card:#1f2427;--tx:#e8e6dd;--mut:#8f958c;--bd:#33393c;--ac:#5fae72;--bad:#d9624f;--warn:#dba43a;--btn:#e8e6dd;--btx:#1a1d1e}}
+:root[data-theme="dark"]{--bg:#15181a;--card:#1f2427;--tx:#e8e6dd;--mut:#8f958c;--bd:#33393c;--ac:#5fae72;--bad:#d9624f;--warn:#dba43a;--btn:#e8e6dd;--btx:#1a1d1e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 "Trebuchet MS",Verdana,sans-serif}
+main{max-width:480px;margin:0 auto;padding:14px}
+.top{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--bd);border-radius:14px;padding:12px}
+#face{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--tx);transition:filter .6s}
+.info{flex:1;min-width:0}
+h1{font:700 19px/1.1 Impact,"Arial Narrow",sans-serif;letter-spacing:.5px;margin:0 0 4px}
+.day{color:var(--mut);font-size:14px}
+.money{font-size:22px;font-weight:700}
+.bars{margin:12px 0;display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:78px 1fr 34px;align-items:center;gap:8px;font-size:14px}
+.trk{height:12px;background:var(--bd);border-radius:6px;overflow:hidden}
+.fill{height:100%;background:var(--ac);transition:width .3s}
+.fill.low{background:var(--bad)}
+.stat{display:flex;gap:8px;font-size:15px;margin-bottom:10px}
+.stat span{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;font-weight:700;background:var(--btn);color:var(--btx);border:0;border-radius:12px;padding:14px 8px;cursor:pointer;min-height:52px}
+button small{display:block;font-weight:400;font-size:12px;opacity:.8}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.35}
+button:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+button.big{grid-column:1/3;font-size:18px;padding:18px}
+h2{font-size:15px;margin:16px 0 8px;color:var(--mut)}
+#log{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px;min-height:96px;font-size:14px}
+#log p{margin:0 0 5px}#log p:first-child{font-weight:700}
+#end,#ev{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;padding:20px;text-align:center;z-index:5}
+#end div,#ev div{background:var(--card);border-radius:16px;padding:24px;max-width:340px}
+#end h3{font:700 26px Impact,sans-serif;margin:0 0 8px}
+#ev div button{margin-top:8px;width:100%}.sick{color:var(--bad)}</style></head><body>
+<main>
+<div class="top"><img id="face" alt="Аватар" src="data:image/jpeg;base64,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">
+<div class="info"><h1>ЖИЗНЬ НА РАЙОНЕ</h1><div class="day" id="day"></div><div class="money" id="money"></div><div class="day">Цель: 5000 ₽ на комнату</div></div></div>
+<div class="bars" id="bars"></div>
+<div class="stat"><span id="btl"></span><span id="gear"></span></div>
+<div id="acts"></div>
+<h2>Что происходит</h2><div id="log"></div></main>
+<div id="end"><div><h3 id="et"></h3><p id="ep"></p><button id="rs">Начать заново</button></div></div>
+<div id="ev"><div><h3>Событие</h3><p id="et2"></p><div id="eo"></div></div></div>
+<script>
+const R=n=>Math.floor(Math.random()*n),$=id=>document.getElementById(id),cl=v=>Math.max(0,Math.min(100,v));
+let s,t;const night=()=>t%40>=28;
+function say(x){s.log.unshift(x);s.log.length=5}
+function ill(){if(!s.sick){s.sick=true;say('Ты заболел. Здоровье падает, пока не вылечишься.')}}
+const A=[
+{s:'Заработок',n:'Собирать бутылки',big:1,d:'ночью находишь вдвое меньше',ok:()=>s.e>=5,f:()=>{let g=1+s.cart+R(3);if(night())g=Math.max(1,Math.round(g/2));s.b+=g;s.e=cl(s.e-4);s.f=cl(s.f-1.5);s.w=cl(s.w-(s.coat?.6:1.4)*(night()?1.6:1));say('Нашёл бутылок: '+g+'.')}},
+{s:'Заработок',n:'Сдать бутылки',d:()=>(s.dealer?3:2)+' ₽ за штуку',ok:()=>s.b>0,f:()=>{const g=s.b*(s.dealer?3:2);s.m+=g;say('Сдал '+s.b+' шт. и получил '+g+' ₽.');s.b=0}},
+{s:'Заработок',n:'Подработка грузчиком',d:'днём, 120–200 ₽, выматывает',ok:()=>!night()&&s.e>=30,f:()=>{const g=120+R(81);s.m+=g;s.e=cl(s.e-30);s.f=cl(s.f-6);s.hp=cl(s.hp-4);say('Разгрузил фуру. Заплатили '+g+' ₽.')}},
+{s:'Заработок',n:'Просить мелочь',d:'пара монет, иногда больше',ok:()=>s.e>=2,f:()=>{let g=R(25);if(R(12)==0)g=100;s.m+=g;s.j=cl(s.j-4);s.e=cl(s.e-2);say(g?'Подкинули '+g+' ₽.':'Все проходят мимо.')}},
+{s:'Еда',n:'Рыться в помойке',d:'бесплатно, +12 сытости, −8 здоровья',ok:()=>1,f:()=>{s.f=cl(s.f+12);s.hp=cl(s.hp-8);s.j=cl(s.j-3);say(['Нашёл недоеденный бутерброд.','Пирожок с земли. Вкус сомнительный.','Просроченный йогурт из бака.'][R(3)]);if(R(100)<15)ill()}},
+{s:'Еда',n:'Шаурма',c:80,d:'+40 сытости, +3 веселья',ok:()=>1,f:()=>{s.f=cl(s.f+40);s.j=cl(s.j+3);say('Шаурма зашла.')}},
+{s:'Еда',n:'Обед в столовой',c:150,d:'+70 сытости, +10 здоровья, +10 тепла',ok:()=>1,f:()=>{s.f=cl(s.f+70);s.hp=cl(s.hp+10);s.w=cl(s.w+10);say('Горячий суп и котлета. Почти как люди.')}},
+{s:'Здоровье',n:'Горячий чай',c:30,d:'+6 здоровья, +10 тепла',ok:()=>1,f:()=>{s.hp=cl(s.hp+6);s.w=cl(s.w+10);say('Чай из ларька. Жить стало легче.')}},
+{s:'Здоровье',n:'Лекарства',c:150,d:'+45 здоровья, лечат болезнь',ok:()=>1,f:()=>{s.hp=cl(s.hp+45);s.sick=false;say('Купил лекарства. Кашель отступил.')}},
+{s:'Здоровье',n:'Ночлежка',c:250,d:'сон до утра: силы и тепло на 100, +25 здоровья',ok:()=>1,f:()=>{s.e=100;s.w=100;s.hp=cl(s.hp+25);s.f=cl(s.f-15);t=t-t%40+40;s.d++;say('Выспался на койке, помылся. Наступил день '+s.d+'.')}},
+{s:'Здоровье',n:'Травмпункт',d:'бесплатно, примут не всегда: +25 здоровья, лечит болезнь',ok:()=>1,f:()=>{s.f=cl(s.f-3);if(R(2)==0){s.hp=cl(s.hp+25);s.sick=false;s.e=cl(s.e-10);say('Врач обработал раны и не поморщился.')}else say('Без документов не приняли.')}},
+{s:'Здоровье',n:'Поспать на лавке',d:'+25 сил, мёрзнешь',ok:()=>1,f:()=>{s.e=cl(s.e+25);s.w=cl(s.w-(s.bag?3:9)*(night()?1.5:1));s.f=cl(s.f-5);say('Вздремнул на лавке.')}},
+{s:'Здоровье',n:'Погреться в подъезде',d:'+14 тепла, могут выгнать',ok:()=>1,f:()=>{s.w=cl(s.w+14);s.f=cl(s.f-1);say('В подъезде тепло.');if(R(5)==0){s.w=cl(s.w-10);say('Бабушка выгнала из подъезда.')}}},
+{s:'Здоровье',n:'Помыться у колонки',d:'+6 здоровья, мёрзнешь',ok:()=>1,f:()=>{s.hp=cl(s.hp+6);s.w=cl(s.w-8);s.j=cl(s.j+3);say('Помылся у колонки. Холодно, зато чистый.')}},
+{s:'Веселье',n:'Нассать в подъезде',d:'+14, могут побить',ok:()=>1,f:()=>{s.j=cl(s.j+14);if(R(3)==0){s.hp=cl(s.hp-10);say('Нассал в подъезде, но жилец поймал и дал по шее.')}else say('Нассал в подъезде. Облегчение и радость.')}},
+{s:'Веселье',n:'Насрать за гаражами',d:'+25, могут оштрафовать',ok:()=>1,f:()=>{s.j=cl(s.j+25);if(R(5)<2){if(s.m>=100){s.m-=100;say('Поймал сторож. Штраф 100 ₽.')}else{s.hp=cl(s.hp-12);say('Сторож не получил денег и получил твою рожу: тебе прилетело.')}}else say('Насрал за гаражами. Эпично.')}},
+{s:'Веселье',n:'Гонять голубей',d:'+8, тратит силы',ok:()=>s.e>=3,f:()=>{s.j=cl(s.j+8);s.e=cl(s.e-3);say('Погонял голубей. Голуби в шоке.')}},
+{s:'Веселье',n:'Спеть во дворе',d:'+12, иногда кидают монеты',ok:()=>1,f:()=>{s.j=cl(s.j+12);if(R(3)==0){const g=10+R(40);s.m+=g;say('Спел. Кинули '+g+' ₽.')}else say('Спел для себя. Хорошо.')}},
+{s:'Веселье',n:'Бухнуть',c:60,d:'+35 веселья, +15 тепла, −5 здоровья, −15 сил',ok:()=>1,f:()=>{s.j=cl(s.j+35);s.w=cl(s.w+15);s.hp=cl(s.hp-5);s.e=cl(s.e-15);say('Бутылка на двоих с кем-то. Мир стал добрее.')}},
+{s:'Веселье',n:'Флэш',c:70,d:'+30 веселья, +20 тепла, −8 здоровья',ok:()=>1,f:()=>{s.j=cl(s.j+30);s.w=cl(s.w+20);s.hp=cl(s.hp-8);say(['Выпил флэш. Внутри разлилось тепло, сердце стучит.','Флэш из ларька. Мир заиграл красками.'][R(2)])}},
+{s:'Веселье',n:'Сигареты',c:40,d:'+15 веселья, −3 здоровья',ok:()=>1,f:()=>{s.j=cl(s.j+15);s.hp=cl(s.hp-3);say(['Закурил. Минута покоя.','Выкурил сигарету у подъезда. Кашель в подарок.'][R(2)])}},
+{s:'Улучшения',n:'Тележка',c:300,d:()=>s.cart?'куплена':'больше бутылок за раз',ok:()=>!s.cart,f:()=>{s.cart=1;say('Купил тележку.')}},
+{s:'Улучшения',n:'Тёплая куртка',c:500,d:()=>s.coat?'куплена':'мёрзнешь вдвое медленнее',ok:()=>!s.coat,f:()=>{s.coat=1;say('Куртка с рынка. Теплее.')}},
+{s:'Улучшения',n:'Спальник',c:400,d:()=>s.bag?'куплен':'на лавке почти не мёрзнешь',ok:()=>!s.bag,f:()=>{s.bag=1;say('Купил спальник.')}},
+{s:'Улучшения',n:'Знакомый приёмщик',c:600,d:()=>s.dealer?'есть':'3 ₽ за бутылку вместо 2',ok:()=>!s.dealer,f:()=>{s.dealer=1;say('Договорился с приёмщиком. Теперь 3 ₽.')}}
+];
+const C=[
+{t:'Мужик у ларька: «Садись, выпьем».',o:[['Выпить',()=>{s.j=cl(s.j+25);s.hp=cl(s.hp-5);s.w=cl(s.w+10);say('Выпил с мужиком. Душевно, голова гудит.')}],['Отказаться',()=>say('Отказался. Мужик обиделся.')]]},
+{t:'На лавке лежит кошелёк.',o:[['Забрать деньги',()=>{const g=100+R(150);s.m+=g;s.j=cl(s.j-8);say('Забрал '+g+' ₽. Совесть шепчет.')}],['Отнести в полицию',()=>{s.j=cl(s.j+10);if(R(2)){s.m+=150;say('Владелец дал 150 ₽ награды.')}else{s.hp=cl(s.hp-8);say('Тебя же и заподозрили. Помяли.')}}]]},
+{t:'За тобой увязалась бродячая собака.',o:[['Поделиться едой',()=>{s.f=cl(s.f-10);s.j=cl(s.j+20);s.w=cl(s.w+8);say('Пёс спит рядом и греет. Друг!')}],['Прогнать',()=>{s.j=cl(s.j-5);say('Прогнал. На душе паршиво.')}]]},
+{t:'Подходит патруль: «Документы!»',o:[['Дать 100 ₽',()=>{if(s.m>=100){s.m-=100;say('Откупился.')}else{s.hp=cl(s.hp-10);say('Денег нет, помяли.')}}],['Убежать',()=>{s.e=cl(s.e-15);if(R(5)<2){s.hp=cl(s.hp-15);say('Догнали. Дубинкой.')}else say('Ушёл дворами.')}]]},
+{t:'Незнакомец предлагает таблетки «от всего».',o:[['Взять',()=>{if(R(2)){s.hp=cl(s.hp+25);s.sick=false;say('Помогло. Что это было, не важно.')}else{s.hp=cl(s.hp-20);say('Стало хуже. Очень.')}}],['Отказаться',()=>say('Не стал рисковать.')]]}
+];
+function choice(){const c=C[R(C.length)];s.ev=true;$('et2').textContent=c.t;const b=$('eo');b.innerHTML='';c.o.forEach(o=>{const x=document.createElement('button');x.textContent=o[0];x.onclick=()=>{o[1]();s.ev=false;$('ev').style.display='none';check();draw()};b.appendChild(x)});$('ev').style.display='flex'}
+function event(){const x=R(4);
+ if(x==0){const g=20+R(60);s.m+=g;say('Нашёл на земле '+g+' ₽.')}
+ else if(x==1){const g=3+R(6);s.b+=g;say('Возле магазина валяется '+g+' бутылок.')}
+ else if(x==2&&s.b>3){const g=Math.ceil(s.b/2);s.b-=g;say('Конкурент утащил '+g+' бутылок.')}
+ else{s.w=cl(s.w-8);say('Пошёл дождь.')}}
+function build(){const box=$('acts');box.innerHTML='';let cur='',g;A.forEach((a,i)=>{if(a.s!=cur){cur=a.s;const h=document.createElement('h2');h.textContent=cur;box.appendChild(h);g=document.createElement('div');g.className='grid';box.appendChild(g)}
+ const b=document.createElement('button');b.id='b'+i;if(a.big)b.className='big';b.innerHTML=a.n+'<small></small>';
+ b.onclick=()=>{if(s.over||s.ev||s.m<(a.c||0)||!a.ok())return;s.m-=a.c||0;a.f();check();draw()};g.appendChild(b)})}
+function init(){s={d:1,hp:100,f:80,w:80,e:80,j:60,m:0,b:0,cart:0,coat:0,bag:0,dealer:0,sick:false,ev:false,log:[],over:false};t=0;$('end').style.display='none';$('ev').style.display='none';say('Новый день. Сумка пустая, желудок тоже.');draw()}
+function tick(){
+ if(s.over||s.ev)return;t++;const n=night();
+ s.f=cl(s.f-1.2);s.w=cl(s.w-(s.coat?.4:.9)*(n?1.8:1));s.e=cl(s.e-.3);s.j=cl(s.j-.8);
+ if(t%40==0){s.d++;say('Наступил день '+s.d+'.')}
+ if(!s.sick&&s.w<15&&R(100)<8)ill();
+ if(s.sick)s.hp=cl(s.hp-1.5);
+ if(!s.w)s.hp=cl(s.hp-3);else if(s.f>50&&s.w>50&&!s.sick)s.hp=cl(s.hp+1);
+ if(!s.j)s.hp=cl(s.hp-1);
+ if(R(100)<6)choice();else if(R(100)<8)event();
+ check();draw()}
+function check(){
+ if(s.over)return;
+ if(s.m>=5000)end('Снял комнату','Ты накопил 5000 ₽ за '+s.d+' дн. Своя дверь и батарея. Победа.');
+ else if(s.f<=0)end('Умер от голода','День '+s.d+'. Сытость кончилась, и на этом всё.');
+ else if(s.hp<=0)end('Не выжил','Холод и болячки победили на день '+s.d+'.')}
+function end(a,b){s.over=true;s.ev=false;$('ev').style.display='none';$('et').textContent=a;$('ep').textContent=b;$('end').style.display='flex'}
+function bar(n,v){return '<div class="bar"><span>'+n+'</span><div class="trk"><div class="fill'+(v<25?' low':'')+'" style="width:'+v+'%"></div></div><span>'+Math.round(v)+'</span></div>'}
+function draw(){
+ $('day').textContent='День '+s.d+', '+(night()?'ночь':'день');$('money').textContent=Math.floor(s.m)+' ₽';
+ $('bars').innerHTML=bar('Здоровье',s.hp)+bar('Сытость',s.f)+bar('Тепло',s.w)+bar('Силы',s.e)+bar('Веселье',s.j);
+ $('btl').textContent='Бутылок: '+s.b;
+ const gr=[s.cart&&'тележка',s.coat&&'куртка',s.bag&&'спальник',s.dealer&&'приёмщик'].filter(Boolean).join(', ');
+ $('gear').innerHTML=(s.sick?'<b class="sick">Болеешь. </b>':'')+(gr||'Снаряжения нет');
+ A.forEach((a,i)=>{const b=$('b'+i),d=typeof a.d=='function'?a.d():a.d;b.querySelector('small').textContent=(a.c&&a.ok()?a.c+' ₽. ':'')+d;b.disabled=s.m<(a.c||0)||!a.ok()});
+ $('log').innerHTML=s.log.map(x=>'<p>'+x+'</p>').join('');
+ $('face').style.filter='grayscale('+(1-s.hp/100)+') brightness('+(.6+s.hp/250)+')'}
+$('rs').onclick=init;build();setInterval(tick,2500);init();
+</script></body></html>
